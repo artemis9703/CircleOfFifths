@@ -1,0 +1,40 @@
+html {
+    background-color: rgb(156, 187, 196);
+}
+.white-key {
+    background-color: white;
+    float: left;
+    flex: 1;
+}
+.black-key, .blank-key {
+    top: 0;
+    z-index: 1;
+    flex: 1;
+    float: left;
+}
+.black-key {
+    background-color: black;
+}
+.keyboard-white, .keyboard-black {
+    display: flex;
+    flex-wrap: nowrap;
+    
+}
+.keyboard-white {
+    height: 225px;
+}
+.keyboard-black {
+    height: 150px;
+    top: 0px;
+    gap: 3.5%;
+}
+.keyboard{
+    position: absolute;
+    width: 100%;
+}
+.page {
+    height: 30vh;
+}
+body {
+    margin: 0;
+}
