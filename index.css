@@ -47,5 +47,5 @@ button {
   transition: color 0.2s;
 }
 button:active {
-  color: #ffd700; /* text color while pressed */
+  color: #235c80; 
 }
