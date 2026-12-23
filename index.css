@@ -1,22 +1,27 @@
 html {
     background-color: rgb(156, 187, 196);
-    font-family: "Noto Sans Cuneiform";
+    font-family: "Lato", sans-serif;
 }
 .white-key {
     background-color: white;
     float: left;
     flex: 1;
     color: white;
+    font-size: 45px;
+    font-family: "Bubblegum Sans", sans-serif;
+    padding-top: 125px;
 }
 .black-key, .blank-key {
     top: 0;
     z-index: 1;
     flex: 1;
     float: left;
+    font-family: "Bubblegum Sans", sans-serif;
 }
 .black-key {
     background-color: black;
-    font-size: 20px;
+    font-size: 25px;
+    padding-top: 35px;
 }
 .keyboard-white, .keyboard-black {
     display: flex;
@@ -54,10 +59,22 @@ button {
 .white-key:hover {
     color: black;
 }
-p{
+p {
     font-size: 20px;
 }
-h1{
+h1 {
     font-size: 50px;
     text-decoration: underline;
+    font-family: "Bubblegum Sans", sans-serif;
+}
+hr {
+    background: linear-gradient(to right, transparent, black, transparent);
+    height: 4px;
+    border: 0px;
+}
+footer {
+    text-align: center;
+}
+a:hover, a:visited, a {
+    color: black;
 }
