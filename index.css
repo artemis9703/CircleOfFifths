@@ -53,10 +53,10 @@ body {
 button {
     transition: color 0.2s;
 }
-.black-key:hover {
+.black-key:hover, .black-key.show-label {
     color: white; 
 }
-.white-key:hover {
+.white-key:hover, .white-key.show-label {
     color: black;
 }
 p {

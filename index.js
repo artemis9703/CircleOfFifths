@@ -1,5 +1,15 @@
 const ctx = new AudioContext();
 
+const notes = {
+    c4: 261.63, d4: 293.7, e4: 329.6, f4: 349.2, g4: 392, a4: 440, b4: 493.9,
+    c5: 523.3, d5: 587.3, e5: 659.3, f5: 698.5, g5: 784, a5: 880, b5: 987.8,
+    'c#4': 277.2, 'd#4': 311.1, 'f#4': 370, 'g#4': 415.3, 'a#4': 466.2,
+    'c#5': 554.4, 'd#5': 622.3, 'f#5': 740, 'g#5': 830.6, 'a#5': 932.3
+}
+
+const open = ['c4', 'd4', 'e4', 'f4', 'g4', 'a4', 'b4', 'c5'];
+const s1 = ['g4', 'a4', 'b4', 'c5', 'd5', 'e5', 'f#5', 'g5'];
+
 function playTone(freq, duration = 0.5) {
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
@@ -14,102 +24,33 @@ function playTone(freq, duration = 0.5) {
     osc.stop(now + duration);
 }
 
-document.getElementById('c4').addEventListener('click', () => {
-    if (ctx.state === 'suspended') ctx.resume();
-    playTone(261.63);
-});
-document.getElementById('d4').addEventListener('click', () => {
-    if (ctx.state === 'suspended') ctx.resume();
-    playTone(293.7);
-});
-document.getElementById('e4').addEventListener('click', () => {
-    if (ctx.state === 'suspended') ctx.resume();
-    playTone(329.6);
-});
-document.getElementById('f4').addEventListener('click', () => {
-    if (ctx.state === 'suspended') ctx.resume();
-    playTone(349.2);
-});
-document.getElementById('g4').addEventListener('click', () => {
-    if (ctx.state === 'suspended') ctx.resume();
-    playTone(392.0);
-});
-document.getElementById('a4').addEventListener('click', () => {
-    if (ctx.state === 'suspended') ctx.resume();
-    playTone(440);
-});
-document.getElementById('b4').addEventListener('click', () => {
-    if (ctx.state === 'suspended') ctx.resume();
-    playTone(493.9);
-});
-document.getElementById('c5').addEventListener('click', () => {
-    if (ctx.state === 'suspended') ctx.resume();
-    playTone(523.3);
-});
-document.getElementById('d5').addEventListener('click', () => {
-    if (ctx.state === 'suspended') ctx.resume();
-    playTone(587.3);
-});
-document.getElementById('e5').addEventListener('click', () => {
-    if (ctx.state === 'suspended') ctx.resume();
-    playTone(659.3);
-});
-document.getElementById('f5').addEventListener('click', () => {
-    if (ctx.state === 'suspended') ctx.resume();
-    playTone(698.);5
-});
-document.getElementById('g5').addEventListener('click', () => {
-    if (ctx.state === 'suspended') ctx.resume();
-    playTone(784.0);
-});
-document.getElementById('a5').addEventListener('click', () => {
-    if (ctx.state === 'suspended') ctx.resume();
-    playTone(880.0);
-});
-document.getElementById('b5').addEventListener('click', () => {
-    if (ctx.state === 'suspended') ctx.resume();
-    playTone(987.8);
+Object.keys(notes).forEach(id => {
+    document.getElementById(id).addEventListener('click', () => {
+        if (ctx.state === 'suspended') ctx.resume();
+        playTone(notes[id]);
+    });
 });
 
-//BLACK KEYS
+document.getElementById('keyOpen').addEventListener('click', () => {
+    if (ctx.state === 'suspended') ctx.resume();
+    open.forEach((id, i) => {
+        const key = document.getElementById(id);
+        setTimeout(() => {
+            key.classList.add('show-label');
+            playTone(notes[id], 0.4);
+        }, i * 300);
+        setTimeout(() => key.classList.remove('show-label'), i * 300 + 250);
+    });
+});
 
-document.getElementById('c#4').addEventListener('click', () => {
+document.getElementById('key1S').addEventListener('click', () => {
     if (ctx.state === 'suspended') ctx.resume();
-    playTone(277.2);
-});
-document.getElementById('d#4').addEventListener('click', () => {
-    if (ctx.state === 'suspended') ctx.resume();
-    playTone(311.1);
-});
-document.getElementById('f#4').addEventListener('click', () => {
-    if (ctx.state === 'suspended') ctx.resume();
-    playTone(370.0);
-});
-document.getElementById('g#4').addEventListener('click', () => {
-    if (ctx.state === 'suspended') ctx.resume();
-    playTone(415.3);
-});
-document.getElementById('a#4').addEventListener('click', () => {
-    if (ctx.state === 'suspended') ctx.resume();
-    playTone(466.2);
-});
-document.getElementById('c#5').addEventListener('click', () => {
-    if (ctx.state === 'suspended') ctx.resume();
-    playTone(554.4);
-});
-document.getElementById('d#5').addEventListener('click', () => {
-    if (ctx.state === 'suspended') ctx.resume();
-    playTone(622.3);
-});
-document.getElementById('f#5').addEventListener('click', () => {
-    if (ctx.state === 'suspended') ctx.resume();
-    playTone(740.0);
-});
-document.getElementById('g#5').addEventListener('click', () => {
-    if (ctx.state === 'suspended') ctx.resume();
-    playTone(830.6);
-});
-document.getElementById('a#5').addEventListener('click', () => {
-    if (ctx.state === 'suspended') ctx.resume();
-    playTone(932.3);
+    s1.forEach((id, i) => {
+        const key = document.getElementById(id);
+        setTimeout(() => {
+            key.classList.add('show-label');
+            playTone(notes[id], 0.4);
+        }, i * 300);
+        setTimeout(() => key.classList.remove('show-label'), i * 300 + 250);
+    });
 });
