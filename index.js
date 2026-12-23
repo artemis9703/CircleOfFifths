@@ -9,6 +9,16 @@ const notes = {
 
 const open = ['c4', 'd4', 'e4', 'f4', 'g4', 'a4', 'b4', 'c5'];
 const s1 = ['g4', 'a4', 'b4', 'c5', 'd5', 'e5', 'f#5', 'g5'];
+const s2 = ['d4', 'e4', 'f#4', 'g4', 'a4', 'b4', 'c#5', 'd5'];
+const s3 = ['a4', 'b4', 'c#5', 'd5', 'e5', 'f#5', 'g#5', 'a5'];
+const s4 = ['e4', 'f#4', 'g#4', 'a4', 'b4', 'c#5', 'd#5', 'e5'];
+const s5 = ['b4', 'c#5', 'd#5', 'e5', 'f#5', 'g#5', 'a#5', 'b5'];
+const all = ['f#4', 'g#4', 'a#4', 'b4', 'c#5', 'd#5', 'f5', 'f#5'];
+const f5 = ['c#4', 'd#4', 'f4', 'f#4', 'g#4', 'a#4', 'c5', 'c#5'];
+const f4 = ['g#4', 'a#4', 'c5', 'c#5', 'd#5', 'f5', 'g5', 'g#5'];
+const f3 = ['d#4', 'f4', 'g4', 'g#4', 'a#4', 'c5', 'd5', 'd#5'];
+const f2 = ['a#4', 'c5', 'd5', 'd#5', 'f5', 'g5', 'a5', 'a#5'];
+const f1 = ['f4', 'g4', 'a4', 'a#4', 'c5', 'd5', 'e5', 'f5'];
 
 function playTone(freq, duration = 0.5) {
     const osc = ctx.createOscillator();
@@ -42,10 +52,119 @@ document.getElementById('keyOpen').addEventListener('click', () => {
         setTimeout(() => key.classList.remove('show-label'), i * 300 + 250);
     });
 });
-
 document.getElementById('key1S').addEventListener('click', () => {
     if (ctx.state === 'suspended') ctx.resume();
     s1.forEach((id, i) => {
+        const key = document.getElementById(id);
+        setTimeout(() => {
+            key.classList.add('show-label');
+            playTone(notes[id], 0.4);
+        }, i * 300);
+        setTimeout(() => key.classList.remove('show-label'), i * 300 + 250);
+    });
+});
+document.getElementById('key2S').addEventListener('click', () => {
+    if (ctx.state === 'suspended') ctx.resume();
+    s2.forEach((id, i) => {
+        const key = document.getElementById(id);
+        setTimeout(() => {
+            key.classList.add('show-label');
+            playTone(notes[id], 0.4);
+        }, i * 300);
+        setTimeout(() => key.classList.remove('show-label'), i * 300 + 250);
+    });
+});
+document.getElementById('key3S').addEventListener('click', () => {
+    if (ctx.state === 'suspended') ctx.resume();
+    s3.forEach((id, i) => {
+        const key = document.getElementById(id);
+        setTimeout(() => {
+            key.classList.add('show-label');
+            playTone(notes[id], 0.4);
+        }, i * 300);
+        setTimeout(() => key.classList.remove('show-label'), i * 300 + 250);
+    });
+});
+document.getElementById('key4S').addEventListener('click', () => {
+    if (ctx.state === 'suspended') ctx.resume();
+    s4.forEach((id, i) => {
+        const key = document.getElementById(id);
+        setTimeout(() => {
+            key.classList.add('show-label');
+            playTone(notes[id], 0.4);
+        }, i * 300);
+        setTimeout(() => key.classList.remove('show-label'), i * 300 + 250);
+    });
+});
+document.getElementById('key5S').addEventListener('click', () => {
+    if (ctx.state === 'suspended') ctx.resume();
+    s5.forEach((id, i) => {
+        const key = document.getElementById(id);
+        setTimeout(() => {
+            key.classList.add('show-label');
+            playTone(notes[id], 0.4);
+        }, i * 300);
+        setTimeout(() => key.classList.remove('show-label'), i * 300 + 250);
+    });
+});
+document.getElementById('key6').addEventListener('click', () => {
+    if (ctx.state === 'suspended') ctx.resume();
+    all.forEach((id, i) => {
+        const key = document.getElementById(id);
+        setTimeout(() => {
+            key.classList.add('show-label');
+            playTone(notes[id], 0.4);
+        }, i * 300);
+        setTimeout(() => key.classList.remove('show-label'), i * 300 + 250);
+    });
+});
+document.getElementById('key5F').addEventListener('click', () => {
+    if (ctx.state === 'suspended') ctx.resume();
+    f5.forEach((id, i) => {
+        const key = document.getElementById(id);
+        setTimeout(() => {
+            key.classList.add('show-label');
+            playTone(notes[id], 0.4);
+        }, i * 300);
+        setTimeout(() => key.classList.remove('show-label'), i * 300 + 250);
+    });
+});
+document.getElementById('key4F').addEventListener('click', () => {
+    if (ctx.state === 'suspended') ctx.resume();
+    f4.forEach((id, i) => {
+        const key = document.getElementById(id);
+        setTimeout(() => {
+            key.classList.add('show-label');
+            playTone(notes[id], 0.4);
+        }, i * 300);
+        setTimeout(() => key.classList.remove('show-label'), i * 300 + 250);
+    });
+});
+document.getElementById('key3F').addEventListener('click', () => {
+    if (ctx.state === 'suspended') ctx.resume();
+    f3.forEach((id, i) => {
+        const key = document.getElementById(id);
+        setTimeout(() => {
+            key.classList.add('show-label');
+            playTone(notes[id], 0.4);
+        }, i * 300);
+        setTimeout(() => key.classList.remove('show-label'), i * 300 + 250);
+    });
+});
+document.getElementById('key2F').addEventListener('click', () => {
+    if (ctx.state === 'suspended') ctx.resume();
+    f2.forEach((id, i) => {
+        const key = document.getElementById(id);
+        setTimeout(() => {
+            key.classList.add('show-label');
+            playTone(notes[id], 0.4);
+        }, i * 300);
+        setTimeout(() => key.classList.remove('show-label'), i * 300 + 250);
+    });
+});
+document.getElementById('key1F').addEventListener('click', () => {
+    if (ctx.state === 'suspended') ctx.resume();
+    f1.forEach((id, i) => {
         const key = document.getElementById(id);
         setTimeout(() => {
             key.classList.add('show-label');
